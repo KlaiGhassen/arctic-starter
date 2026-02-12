@@ -1,0 +1,42 @@
+<div class="container mt-4">
+    <h2>Liste des Suggestions</h2>
+    <input type="text" [(ngModel)]="searchTitle" (ngModelChange)="filterByTitle(searchTitle)" class=" w-100 m-4">
+    <div *ngFor="let suggestion of suggestions" class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title
+">{{ suggestion.title }}</h5>
+            <p class="card-text">{{ suggestion.description }}</p>
+            <p class="card-text"><small class="text-muted">Catégorie: {{ suggestion.category }} | Date: {{
+                    suggestion.date | date:'shortDate' }} | Likes: {{
+                    suggestion.nbLikes }}</small></p>
+        </div>
+        <div class="badge
+    bg-secondary text-white m-3 p-2 w-25 text-center">
+            Statut: {{ suggestion.status }}
+        </div>
+        <div *ngIf="suggestion.status === 'acceptee'" class="d-flex">
+            <button (click)="incremanteLikes(suggestion)" class="btn btn-primary m-3">👍Like</button>
+            <button (click)="addFav(suggestion)" class="btn btn-secondary m-3">ajouter au fav</button>
+            <!-- <button (click)="navigateToDetails(suggestion)" class="btn btn-secondary m-3">details</button> -->
+            <a [routerLink]="['/suggestions', suggestion.id]" class="btn btn-secondary m-3">details</a>
+
+        </div>
+    </div>
+</div>
+
+<h2>Liste des fav suggestion</h2>
+<input type="text" class=" w-100 m-4">
+<div *ngFor="let suggestion of favSuggestions" class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title
+">{{ suggestion.title }}</h5>
+        <p class="card-text">{{ suggestion.description }}</p>
+        <p class="card-text"><small class="text-muted">Catégorie: {{ suggestion.category }} | Date: {{
+                suggestion.date | date:'shortDate' }} | Likes: {{
+                suggestion.nbLikes }}</small></p>
+    </div>
+    <div class="badge
+    bg-secondary text-white m-3 p-2 w-25 text-center">
+        Statut: {{ suggestion.status }}
+    </div>
+</div>

@@ -6,5 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'firstProject';
+  title = 'fathi';
+  classRooms = ["Math", "Physics", "Chemistry", "Biology"];
+  summ() {
+    return 5 + 7;
+  }
+
 }
